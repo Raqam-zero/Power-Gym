@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-black: #000000;
+  --color-surface-dark: #121212;
+  --color-surface-elevated: #1a1a1a;
+  --color-accent-yellow: #efd915;
+  --color-accent-yellow-bright: #f0dd35;
+  --color-accent-yellow-hover: #dec912;
+  --color-accent-yellow-muted: #bfad0d;
+  --color-accent-olive-tint: #363105;
+  --color-text-white: #ffffff;
+  --color-text-primary: #efefef;
+  --color-text-light: #dcdcdc;
+  --color-text-silver: #bdbdbd;
+  --color-text-muted: #989898;
+  --color-text-dim: #7c7c7c;
+  --color-border-muted: #656565;
+  --color-tag-exercise: #d9383a;
+  --color-tag-weightloss: #e66a1f;
+  --color-tag-nutrition: #3fa637;
+}
+
+@theme inline {
+  --font-display: var(--font-orbitron), sans-serif;
+  --font-sans: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-jakarta: var(--font-plus-jakarta), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #efefef;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #000000;
+  color: #efefef;
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+}
+
+.font-jakarta {
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 26s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 26s linear infinite;
+}
+
+.animate-testimonials {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-testimonials:hover {
+  animation-play-state: paused;
+}
+
+.animate-spin-badge {
+  animation: spin-slow 6s linear infinite;
+}
+
+.pricing-dark-rim {
+  background: linear-gradient(
+    145deg,
+    rgba(239, 217, 21, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(239, 217, 21, 0.35) 100%
+  );
+}
+
+.branches-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.branches-scroll::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+.branches-scroll::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 9999px;
+}
+.branches-scroll::-webkit-scrollbar-thumb:hover {
+  background: #efd915;
+}
