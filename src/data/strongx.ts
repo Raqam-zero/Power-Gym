@@ -90,25 +90,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface ServicePageContent {
-  slug: string;
-  title: string;
-  heroImage: ImageAsset;
-  introTitle: string;
-  introText: string;
-  whyTitle: string;
-  benefits: string[];
-  showcaseTitle: string;
-  showcaseSubtitle: string;
-  classes: {
-    title: string;
-    description: string;
-    image: ImageAsset;
-  }[];
-  highlightsTitle: string;
-  highlights: string[];
-}
-
 export const HERO_BG: ImageAsset = {
   src: "/images/mQQvrq8NMRY7rWMxsKhWbEmR8dM.jpg",
   width: 3028,
@@ -120,7 +101,7 @@ export const SERVICES: ServiceCardItem[] = [
   {
     id: "gym",
     title: "GYM",
-    href: "/gym",
+    href: "#pricing",
     image: {
       src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
       width: 2000,
@@ -131,7 +112,7 @@ export const SERVICES: ServiceCardItem[] = [
   {
     id: "yoga",
     title: "YOGA",
-    href: "/yoga",
+    href: "#pricing",
     image: {
       src: "/images/LqURARtPkDasnz8xNZRw6V7LVc.png",
       width: 989,
@@ -142,7 +123,7 @@ export const SERVICES: ServiceCardItem[] = [
   {
     id: "kickfit",
     title: "KICKFIT",
-    href: "/kickfit",
+    href: "#pricing",
     image: {
       src: "/images/ZiSz1ONCwWlZSSTVgpW4sZm1hI.png",
       width: 714,
@@ -153,7 +134,7 @@ export const SERVICES: ServiceCardItem[] = [
   {
     id: "group-x",
     title: "GROUP-X",
-    href: "/group-x",
+    href: "#pricing",
     image: {
       src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
       width: 836,
@@ -164,7 +145,7 @@ export const SERVICES: ServiceCardItem[] = [
   {
     id: "swimming",
     title: "SWIMMING",
-    href: "/swimming",
+    href: "#pricing",
     image: {
       src: "/images/JrDw3jtgKjcQOYfgKW5tggM5U.jpg",
       width: 1902,
@@ -582,7 +563,7 @@ export function getPricingTiers(
       "Use the locker",
     ],
     ctaText: "Choose this plan",
-    ctaHref: "/#sign-up",
+    ctaHref: "#sign-up",
     highlighted: true,
   };
 
@@ -682,7 +663,7 @@ export function getPricingTiers(
       "Use the locker",
     ],
     ctaText: "Choose this plan",
-    ctaHref: "/#sign-up",
+    ctaHref: "#sign-up",
   };
 
   return [singleTier, fullServices, personalTrainer];
@@ -931,324 +912,6 @@ export const SIGNUP_BG: ImageAsset = {
   width: 2000,
   height: 1333,
   alt: "StrongX gym floor",
-};
-
-export const SERVICE_PAGES: Record<string, ServicePageContent> = {
-  gym: {
-    slug: "gym",
-    title: "GYM",
-    heroImage: {
-      src: "/images/ghfyMwj84RI86feLdodTbUvJ6tw.jpg",
-      width: 1200,
-      height: 630,
-      alt: "StrongX Gym equipment floor",
-    },
-    introTitle: "WHAT IS THE GYM?",
-    introText:
-      "A gym is a facility with exercise equipment and classes designed to help people improve their physical fitness and overall health.",
-    whyTitle: "WE PROVIDE THE BEST GYM SERVICES FOR YOU",
-    benefits: [
-      "State-of-the-art gym equipment from world-leading brands.",
-      "Diverse workout machines to suit all customer needs.",
-      "Spacious strength, cardio, and functional zones supervised by certified coaches.",
-    ],
-    showcaseTitle: "WORKOUT AREAS",
-    showcaseSubtitle:
-      "Dedicated training zones designed for hypertrophy, athletic conditioning, and full-body power.",
-    classes: [
-      {
-        title: "Chest Workout Area",
-        description:
-          "Calibrated benches, incline/decline presses, and cable crossovers engineered for upper-body strength progression.",
-        image: {
-          src: "/images/QCoTSMtHpimr9lp2CmaQOtriXU.png",
-          width: 2000,
-          height: 1334,
-          alt: "Chest workout area",
-        },
-      },
-      {
-        title: "Shoulder Workout Area",
-        description:
-          "Precision shoulder press stations, dumbbell racks, and functional pulleys for balanced deltoid development.",
-        image: {
-          src: "/images/xi1UY2Vgw6DC8jegvqw9EfQio.png",
-          width: 3876,
-          height: 2792,
-          alt: "Shoulder workout area",
-        },
-      },
-      {
-        title: "Abdominal & Core Area",
-        description:
-          "Dedicated core rigs, Roman chairs, and medicine ball stations to fortify spinal stability and endurance.",
-        image: {
-          src: "/images/jkmyDBHwY4QKHAcbt9zzaXIFQA.png",
-          width: 2000,
-          height: 1333,
-          alt: "Abdominal workout area",
-        },
-      },
-    ],
-    highlightsTitle: "ENJOY THE BEST AMENITIES AT STRONGX",
-    highlights: [
-      "24/7 digital locker access and luxury post-workout shower suites.",
-      "Steam & sauna recovery rooms included with membership.",
-      "Personalized onboarding session with an ISSA-certified coach.",
-    ],
-  },
-  yoga: {
-    slug: "yoga",
-    title: "YOGA",
-    heroImage: {
-      src: "/images/EkbRAgoEdIUAzxHbc3Bxvy2aY.jpg",
-      width: 1500,
-      height: 1000,
-      alt: "StrongX Yoga Studio",
-    },
-    introTitle: "WHAT IS THE YOGA?",
-    introText:
-      "Yoga is an ancient practice that combines physical postures, breathing exercises, and meditation for physical and mental well-being.",
-    whyTitle: "WE PROVIDE THE BEST YOGA SERVICES FOR YOU",
-    benefits: [
-      "Modern and well-equipped studio facilities.",
-      "Professional and dedicated team of C-IYTY certified instructors.",
-      "Diverse and inclusive class schedule from morning flow to restorative evening sessions.",
-    ],
-    showcaseTitle: "YOGA CLASSES",
-    showcaseSubtitle:
-      "We offer 6 popular Yoga classes to provide our customers with a wide range of options.",
-    classes: [
-      {
-        title: "Hatha Yoga",
-        description:
-          "Basic and most popular type of yoga, focusing on yoga postures (asanas) and breathing exercises (pranayama). Suitable for everyone at all levels.",
-        image: {
-          src: "/images/LqURARtPkDasnz8xNZRw6V7LVc.png",
-          width: 989,
-          height: 1033,
-          alt: "Hatha Yoga",
-        },
-      },
-      {
-        title: "Ashtanga Yoga",
-        description:
-          "Has a fixed sequence of yoga postures performed in a specific order, building discipline, strength, flexibility, and endurance.",
-        image: {
-          src: "/images/XnhCQw8luIteowOVsf7v64ufsgs.jpg",
-          width: 1704,
-          height: 1136,
-          alt: "Ashtanga Yoga",
-        },
-      },
-      {
-        title: "Vinyasa & Bikram Yoga",
-        description:
-          "Flowing breath-synchronized sequences and heated detoxification sessions that expand mobility and calm the nervous system.",
-        image: {
-          src: "/images/WhcAyatP014yqabYNt6gkmKuIw.jpg",
-          width: 2053,
-          height: 1863,
-          alt: "Vinyasa Yoga",
-        },
-      },
-    ],
-    highlightsTitle: "UNLEASH YOUR INNER POWER",
-    highlights: [
-      "Enhanced Well-being: Yoga promotes overall physical and mental well-being.",
-      "Mindfulness Boost: Yoga cultivates self-awareness and mindfulness.",
-      "Healthy Lifestyle: Yoga encourages a balanced, sustainable lifestyle.",
-    ],
-  },
-  kickfit: {
-    slug: "kickfit",
-    title: "KICKFIT",
-    heroImage: {
-      src: "/images/1Im8bjDyudPVFA5Q2ByubyqlQM.jpg",
-      width: 2150,
-      height: 1395,
-      alt: "StrongX Kickfit Ring",
-    },
-    introTitle: "WHAT IS THE KICKFIT?",
-    introText:
-      "Kickfit is a fitness program that combines elements of kickboxing with traditional fitness exercises to provide a full-body workout, enhancing both cardiovascular endurance and muscular strength.",
-    whyTitle: "WE PROVIDE THE BEST KICKFIT SERVICE FOR YOU",
-    benefits: [
-      "Professional and experienced team of combat & conditioning instructors.",
-      "State-of-the-art ring, heavy bags, and protective amenities.",
-      "Diverse and progressive training programs for beginners and fighters alike.",
-    ],
-    showcaseTitle: "DIVERSE EXERCISES FOR STUDENTS",
-    showcaseSubtitle:
-      "Shadow Boxing, Pad Work, Bag Work, Technique Drills, Sparring, and Self-Defense Techniques.",
-    classes: [
-      {
-        title: "Shadow Boxing & Footwork",
-        description:
-          "Train punches, kicks, and dodges solo, refining technique, movement, flexibility, reflexes, and stamina.",
-        image: {
-          src: "/images/ZiSz1ONCwWlZSSTVgpW4sZm1hI.png",
-          width: 714,
-          height: 1200,
-          alt: "Shadow boxing",
-        },
-      },
-      {
-        title: "Heavy Bag & Pad Work",
-        description:
-          "High-output combinations on heavy bags and partner-held pads to maximize power, speed, and cardiovascular output.",
-        image: {
-          src: "/images/CjTKhc1hqRGghfDwFauIOmxorlk.jpg",
-          width: 2000,
-          height: 3000,
-          alt: "Bag and pad work",
-        },
-      },
-      {
-        title: "Controlled Sparring & Drills",
-        description:
-          "Put honed techniques to the test in supervised simulations, sharpening timing, defense, and fighting strategy.",
-        image: {
-          src: "/images/1Im8bjDyudPVFA5Q2ByubyqlQM.jpg",
-          width: 2150,
-          height: 1395,
-          alt: "Kickfit sparring",
-        },
-      },
-    ],
-    highlightsTitle: "DISCOVER YOUR HIDDEN STRENGTH",
-    highlights: [
-      "Enhanced Overall Health: Boosts strength, flexibility, and endurance.",
-      "Stress Reduction: Relieves stress and elevates daily mood.",
-      "Self-defense Skills Development: Master real kickboxing fundamentals.",
-    ],
-  },
-  "group-x": {
-    slug: "group-x",
-    title: "GROUP-X",
-    heroImage: {
-      src: "/images/4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg",
-      width: 1609,
-      height: 1140,
-      alt: "StrongX Group-X Class",
-    },
-    introTitle: "WHAT IS THE GROUP-X?",
-    introText:
-      "Group X is a diverse group fitness program that utilizes upbeat music and expert instructor guidance to assist you in achieving your health objectives.",
-    whyTitle: "WE PROVIDE THE BEST GROUP-X SERVICES FOR YOU",
-    benefits: [
-      "Modern acoustic studios with concert-grade lighting and sound.",
-      "Les Mills Master Trainer certified instructors.",
-      "High-energy community classes for strength, cardio, core, and dance.",
-    ],
-    showcaseTitle: "SIGNATURE GROUP-X FORMATS",
-    showcaseSubtitle:
-      "From BODYCOMBAT and BodyPump to Zumba and HIIT, find the rhythm that drives your goals.",
-    classes: [
-      {
-        title: "BODYCOMBAT",
-        description:
-          "A high-energy martial arts-inspired cardio workout that is totally non-contact. Exhilarating 55-minute session for all levels.",
-        image: {
-          src: "/images/H2mFADPlDeJZEZVhsqozg6Yc0.jpg",
-          width: 836,
-          height: 865,
-          alt: "BODYCOMBAT class",
-        },
-      },
-      {
-        title: "BodyPump & CXWORX",
-        description:
-          "Choreographed barbell and core conditioning classes that sculpt lean muscle, improve posture, and boost endurance.",
-        image: {
-          src: "/images/4cJHcsyQXAiVvG6UNsaeHWbg4Ss.jpg",
-          width: 1609,
-          height: 1140,
-          alt: "BodyPump class",
-        },
-      },
-      {
-        title: "Zumba & Sh'Bam",
-        description:
-          "Energetic dance fitness combining Latin rhythms and upbeat choreography for a fun, calorie-torching workout.",
-        image: {
-          src: "/images/WhcAyatP014yqabYNt6gkmKuIw.jpg",
-          width: 2053,
-          height: 1863,
-          alt: "Dance fitness class",
-        },
-      },
-    ],
-    highlightsTitle: "GET IN SHAPE, HAVE A BLAST",
-    highlights: [
-      "Stay motivated alongside energetic teammates and world-class playlists.",
-      "Burn 500–800 calories per session with structured interval pacing.",
-      "Weekly rotating schedules across all 8 StrongX branches.",
-    ],
-  },
-  swimming: {
-    slug: "swimming",
-    title: "SWIMMING",
-    heroImage: {
-      src: "/images/2OhEUathIxvaqnRkSvD1HXE3gXc.jpg",
-      width: 1680,
-      height: 1119,
-      alt: "StrongX 4-season indoor swimming pool",
-    },
-    introTitle: "BEAT THE WEATHER, LOVE SWIMMING ALL YEAR",
-    introText:
-      "Love swimming, hate the weather? Our 4-season temperature-controlled indoor pool keeps the fun and lap training going year-round.",
-    whyTitle: "WE PROVIDE THE BEST SWIMMING SERVICE FOR YOU",
-    benefits: [
-      "Swim Anytime: Enjoy refreshing dips regardless of the weather.",
-      "Clean and Safe Water: Advanced UV & ozone filtration ensures pristine water.",
-      "Diverse Services: Lap training, hydrotherapy, and youth swim programs.",
-    ],
-    showcaseTitle: "SWIMMING CLASSES",
-    showcaseSubtitle:
-      "We offer 4 popular swimming services: Swimming Lessons, Swim Training, Water Therapy, and Swimming for Children.",
-    classes: [
-      {
-        title: "Swimming Lessons & Youth",
-        description:
-          "Learn fundamentals, stroke efficiency, and water confidence for all ages under certified swim instructors.",
-        image: {
-          src: "/images/JrDw3jtgKjcQOYfgKW5tggM5U.jpg",
-          width: 1902,
-          height: 3000,
-          alt: "Swimming lessons",
-        },
-      },
-      {
-        title: "Competitive Swim Training",
-        description:
-          "Coaches design personalized interval sets to refine technique, build aerobic capacity, and lower split times.",
-        image: {
-          src: "/images/2OhEUathIxvaqnRkSvD1HXE3gXc.jpg",
-          width: 1680,
-          height: 1119,
-          alt: "Swim training",
-        },
-      },
-      {
-        title: "Water Therapy",
-        description:
-          "Low-impact aquatic rehabilitation that improves joint mobility, reduces soreness, and builds balanced strength.",
-        image: {
-          src: "/images/LBvpiw960P7eEQsfPGn4gM6p5s.png",
-          width: 1440,
-          height: 1080,
-          alt: "Aquatic therapy & wellness",
-        },
-      },
-    ],
-    highlightsTitle: "DIVE INTO A HEALTHIER LIFE",
-    highlights: [
-      "Strengthens the heart, improves circulation, and builds full-body stamina.",
-      "Low-impact joint protection ideal for cross-training and recovery.",
-      "Heated year-round lanes open 6 a.m – 9 p.m daily.",
-    ],
-  },
 };
 
 export const SUPPORT_DOCS: Record<

@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Droplets, Lock } from "lucide-react";
 import { FEATURE_2_BG, FEATURE_2_ITEMS, FEATURE_2_SLIDES } from "@/data/strongx";
+import { EquipmentIcon, LockerIcon, ShowerIcon } from "./Icons";
 
 function FacilityIcon({ type }: { type: "equipment" | "shower" | "locker" }) {
-  if (type === "equipment") return <Dumbbell className="w-5 h-5 text-[#efd915]" />;
-  if (type === "shower") return <Droplets className="w-5 h-5 text-[#efd915]" />;
-  return <Lock className="w-5 h-5 text-[#efd915]" />;
+  if (type === "equipment") return <EquipmentIcon className="w-7 h-7" />;
+  if (type === "shower") return <ShowerIcon className="w-7 h-7" />;
+  return <LockerIcon className="w-6 h-7" />;
 }
 
 export default function FeatureTwo() {
@@ -44,9 +44,9 @@ export default function FeatureTwo() {
           transition={{ type: "spring", stiffness: 100, damping: 30 }}
           className="lg:col-span-6 space-y-8"
         >
-          <h2 className="font-display font-black uppercase text-[30px] sm:text-[36px] md:text-[42px] leading-[125%] text-white">
+          <h2 className="font-display font-black uppercase text-[30px] sm:text-[36px] md:text-[42px] leading-[125%] text-[#efd915]">
             5-STAR PREMIUM
-            <span className="block text-[#efd915]">FITNESS CENTER</span>
+            <span className="block">FITNESS CENTER</span>
           </h2>
 
           <div className="space-y-6">

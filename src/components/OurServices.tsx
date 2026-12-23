@@ -12,7 +12,7 @@ export default function OurServices() {
       id="our-services"
       className="w-full bg-black pt-12 pb-16 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -31,7 +31,7 @@ export default function OurServices() {
         </motion.div>
 
         {/* 5 Flush Edge-to-Edge Vertical Portrait Cards with Staggered Reveal */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-0 px-5 lg:px-0">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 w-full">
           {SERVICES.map((service, idx) => (
             <motion.div
               key={service.id}
@@ -47,7 +47,7 @@ export default function OurServices() {
             >
               <Link
                 href={service.href}
-                className="group relative block w-full h-[320px] sm:h-[380px] lg:h-[627px] overflow-hidden bg-[#121212]"
+                className="group relative block w-full h-[240px] sm:h-[320px] lg:h-[627px] overflow-hidden bg-[#121212]"
               >
                 <Image
                   src={service.image.src}
@@ -55,7 +55,7 @@ export default function OurServices() {
                   width={service.image.width}
                   height={service.image.height}
                   loading="eager"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                  sizes="(max-width: 1024px) 100vw, 20vw"
                   className="w-full h-full object-cover object-center brightness-75 group-hover:brightness-95 group-hover:scale-105 transition-all duration-500 ease-out"
                 />
                 <div

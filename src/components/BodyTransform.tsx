@@ -33,9 +33,9 @@ export default function BodyTransform() {
           transition={{ type: "spring", stiffness: 100, damping: 30 }}
           className="text-center max-w-[820px] mx-auto mb-14"
         >
-          <h2 className="font-display font-black uppercase text-[28px] sm:text-[36px] md:text-[46px] leading-[120%] text-white">
-            LET’S SEE OUR STUDENTS
-            <span className="block text-[#efd915]">HAVE TRANSFORMED</span>
+          <h2 className="font-display font-black uppercase text-[28px] sm:text-[36px] md:text-[46px] leading-[120%] text-[#efd915]">
+            LET&apos;S SEE OUR STUDENTS
+            <span className="block">HAVE TRANSFORMED</span>
           </h2>
         </motion.div>
 

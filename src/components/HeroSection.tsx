@@ -13,11 +13,41 @@ import {
   YouTubeIcon,
 } from "./Icons";
 
+function SocialIconLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="group relative w-8 h-8 overflow-hidden flex items-center justify-center text-white"
+    >
+      <span className="flex items-center justify-center w-8 h-8 transition-transform duration-300 ease-out group-hover:-translate-y-full">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 flex items-center justify-center translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
+      >
+        {children}
+      </span>
+    </a>
+  );
+}
+
 export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative w-full h-[780px] md:h-[820px] xl:h-[790px] overflow-hidden bg-black flex flex-col items-center justify-start pt-[56px] md:pt-[52px]"
+      className="relative w-full h-[calc(100vh-60px)] xl:h-[calc(100vh-110px)] min-h-[600px] overflow-hidden bg-black flex flex-col items-center justify-center"
     >
       {/* Full-bleed Athlete Background */}
       <Image
@@ -40,7 +70,7 @@ export default function HeroSection() {
       />
 
       {/* Left Vertical Social Rail */}
-      <div className="absolute left-4 sm:left-5 xl:left-4 bottom-8 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 flex flex-col items-center gap-4">
+      <div className="absolute left-4 sm:left-6 xl:left-10 bottom-8 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 flex flex-col items-center gap-4">
         <div className="hidden md:block w-[1px] h-[88px] bg-white/30" />
         <span
           className="hidden md:block font-body text-[20px] font-normal leading-[32px] text-white whitespace-nowrap select-none"
@@ -49,58 +79,53 @@ export default function HeroSection() {
           Follow us:
         </span>
         <div className="flex flex-col items-center gap-2">
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="StrongX on X"
-            className="w-8 h-8 flex items-center justify-center text-white hover:text-[#efd915] transition-colors"
-          >
+          <SocialIconLink href="https://twitter.com" label="StrongX on X">
             <XSocialIcon className="w-6 h-6" color="currentColor" />
-          </a>
-          <a
+          </SocialIconLink>
+          <SocialIconLink
             href="https://www.instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="StrongX on Instagram"
-            className="w-8 h-8 flex items-center justify-center text-white hover:text-[#efd915] transition-colors"
+            label="StrongX on Instagram"
           >
             <InstagramIcon className="w-6 h-6" color="currentColor" />
-          </a>
-          <a
+          </SocialIconLink>
+          <SocialIconLink
             href="https://www.linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="StrongX on LinkedIn"
-            className="w-8 h-8 flex items-center justify-center text-white hover:text-[#efd915] transition-colors"
+            label="StrongX on LinkedIn"
           >
             <LinkedInIcon className="w-6 h-6" color="currentColor" />
-          </a>
-          <a
+          </SocialIconLink>
+          <SocialIconLink
             href="https://www.youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="StrongX on YouTube"
-            className="w-8 h-8 flex items-center justify-center text-white hover:text-[#efd915] transition-colors"
+            label="StrongX on YouTube"
           >
             <YouTubeIcon className="w-6 h-6" color="currentColor" />
-          </a>
+          </SocialIconLink>
         </div>
         <div className="hidden md:block w-[1px] h-[88px] bg-white/30" />
       </div>
 
       {/* Centered Hero Copy Stack */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 text-center flex flex-col items-center">
-        {/* Frosted Pill Badge */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 text-center flex flex-col items-center justify-center">
+        {/* Animated Rotating-Border Pill Badge */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 100, damping: 30, delay: 0.1 }}
-          className="mb-[18px] px-6 py-2 rounded-full bg-white/95 border border-black/85 ring-[3px] ring-white/35 shadow-[0_0_24px_rgba(255,255,255,0.2)]"
+          className="relative mb-[18px] p-[2px] rounded-full overflow-hidden bg-white/20 shadow-[0_0_24px_rgba(255,255,255,0.2)]"
         >
-          <span className="font-body text-[15px] md:text-[16px] font-bold leading-[28.8px] text-[#121212]">
-            Trusted by 100k+ clients
-          </span>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 w-[280px] h-[280px] -translate-x-1/2 -translate-y-1/2 animate-[spin_4s_linear_infinite]"
+            style={{
+              background:
+                "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgba(255,255,255,0.95) 310deg, #ffffff 340deg, transparent 360deg)",
+            }}
+          />
+          <div className="relative px-6 py-2 rounded-full bg-white/95 border border-black/85">
+            <span className="font-body text-[15px] md:text-[16px] font-bold leading-[28.8px] text-[#121212] select-none">
+              Trusted by 100k+ clients
+            </span>
+          </div>
         </motion.div>
 
         {/* Display H1 */}
@@ -151,10 +176,12 @@ export default function HeroSection() {
         >
           <Link
             href="#our-services"
-            className="group w-[152px] h-[48px] inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#efd915] hover:bg-[#dec912] text-[#121212] font-body font-bold text-[16px] leading-[28.8px] transition-colors"
+            className="group w-[152px] h-[48px] pl-3 pr-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#efd915] hover:bg-[#f0dd35] text-[#121212] font-body font-bold text-[16px] leading-[28.8px] overflow-hidden transition-all duration-300"
           >
-            <span>See more</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <span className="transition-transform duration-300 ease-out group-hover:translate-x-2">
+              See more
+            </span>
+            <ArrowRight className="w-4 h-4 shrink-0 transition-all duration-300 ease-out group-hover:translate-x-4 group-hover:opacity-0" />
           </Link>
         </motion.div>
       </div>

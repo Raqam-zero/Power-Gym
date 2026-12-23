@@ -38,14 +38,14 @@ export default function SignupSection() {
       />
       <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-[1000px] mx-auto rounded-2xl bg-[#121212]/90 backdrop-blur-md border border-white/10 p-8 sm:p-10 md:p-14 shadow-2xl">
+      <div className="relative z-10 max-w-[1024px] mx-auto rounded-2xl bg-black/85 backdrop-blur-md border border-white/10 p-8 sm:p-10 md:p-12 shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Column */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <h2 className="font-display font-black uppercase text-[30px] sm:text-[36px] leading-[120%] text-white">
+              <h2 className="font-display font-black uppercase text-[28px] sm:text-[32px] leading-[120%] text-[#efd915]">
                 FREE 7-DAY TRIAL
-                <span className="block text-[#efd915]">SIGNUP</span>
+                <span className="block">SIGNUP</span>
               </h2>
               <p className="mt-4 font-body text-[15px] md:text-[16px] leading-[165%] text-[#dcdcdc]">
                 Sign up for free 7-day trial with us and experience all of our
