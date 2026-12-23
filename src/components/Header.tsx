@@ -39,57 +39,71 @@ export default function Header() {
   return (
     <>
       {/* Initial Desktop Two-Tier Diagonal Header (110px) */}
-      <header className="hidden xl:block relative z-40 w-full h-[110px] bg-black border-b border-white/10">
+      <header className="hidden xl:block relative z-40 w-full h-[110px] bg-black">
         <div className="max-w-[1440px] mx-auto h-full flex items-stretch">
-          {/* Left Diagonal Logo Zone */}
-          <div className="relative w-[36%] pl-10 pr-12 flex items-center bg-black shrink-0">
+          {/* Left Logo Zone (x: 0..431) */}
+          <div className="relative w-[431px] pl-10 flex items-center bg-black shrink-0">
             <Link href="/" className="relative z-10 inline-flex items-center">
               <StrongXLogo />
             </Link>
-            <div
-              className="absolute top-0 right-0 h-full w-[1px] bg-white/15 origin-bottom-right"
-              style={{ transform: "skewX(24deg)" }}
+            {/* Diagonal 1px separator slanting down-right from x=431,y=0 to x=485,y=110 */}
+            <svg
+              className="absolute top-0 right-[-54px] w-[55px] h-[110px] pointer-events-none"
+              viewBox="0 0 55 110"
+              fill="none"
               aria-hidden="true"
-            />
+            >
+              <line
+                x1="0.5"
+                y1="0"
+                x2="54.5"
+                y2="110"
+                stroke="#1a1a1a"
+                strokeWidth="1"
+              />
+            </svg>
           </div>
 
-          {/* Right Two-Tier Zone */}
+          {/* Right Two-Tier Stack (x: 431..1400) */}
           <div className="flex-1 flex flex-col justify-between pr-10">
             {/* Top Contact Tier (50px) */}
-            <div className="h-[50px] flex items-center justify-between pl-10 border-b border-white/10 text-[13px] text-[#bdbdbd] font-body">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#efd915]" />
+            <div className="h-[49px] flex items-center justify-between pl-[72px] font-body text-[14px] leading-[180%]">
+              <div className="flex items-center gap-2 text-[#efefef]">
+                <Clock className="w-[18px] h-[18px] text-[#efd915] stroke-[1.6]" />
                 <span>6 a.m - 9 p.m (Mon - Sun)</span>
               </div>
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-12 text-[#dcdcdc]">
                 <a
                   href="tel:+2590256215"
-                  className="flex items-center gap-2 hover:text-[#efd915] transition-colors"
+                  className="flex items-center gap-1.5 hover:text-[#efd915] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#efd915]" />
+                  <Phone className="w-[16px] h-[16px] text-[#efd915] stroke-[1.6]" />
                   <span>+259 (0) 256 215</span>
                 </a>
                 <a
                   href="mailto:contact@strongx.com"
                   className="flex items-center gap-2 hover:text-[#efd915] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#efd915]" />
+                  <Mail className="w-[16px] h-[16px] text-[#efd915] stroke-[1.6]" />
                   <span>contact@strongx.com</span>
                 </a>
               </div>
             </div>
 
+            {/* 1px Divider (#1a1a1a) starting at diagonal */}
+            <div className="w-full h-[1px] bg-[#1a1a1a]" />
+
             {/* Bottom Nav Tier (60px) */}
             <nav
               aria-label="Primary"
-              className="h-[60px] flex items-center justify-between pl-10"
+              className="h-[60px] flex items-center justify-between pl-[72px]"
             >
-              <div className="flex items-center gap-9 text-[15px] font-bold font-body">
+              <div className="flex items-center gap-14 text-[16px] font-bold leading-[180%] font-body">
                 <Link
                   href="/"
                   className={`transition-colors ${
                     isActive("/")
-                      ? "text-white"
+                      ? "text-[#efefef]"
                       : "text-[#bdbdbd] hover:text-white"
                   }`}
                 >
@@ -115,7 +129,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => setServicesOpen((prev) => !prev)}
-                    className="flex items-center gap-1.5 text-[#bdbdbd] hover:text-white transition-colors py-2 cursor-pointer"
+                    className="flex items-center gap-1.5 text-[#bdbdbd] hover:text-white transition-colors py-1 cursor-pointer"
                     aria-expanded={servicesOpen}
                   >
                     <span>Services</span>
@@ -133,7 +147,7 @@ export default function Header() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6, scale: 0.96 }}
                         transition={{ duration: 0.15, ease: [0.44, 0, 0.56, 1] }}
-                        className="absolute left-0 top-full pt-1 z-50 w-44"
+                        className="absolute left-0 top-full pt-2 z-50 w-44"
                       >
                         <div className="bg-[#121212] border border-white/10 rounded-lg py-2 shadow-2xl">
                           {SERVICE_LINKS.map((item) => (
@@ -176,7 +190,7 @@ export default function Header() {
 
               <Link
                 href="/#sign-up"
-                className="px-6 py-2.5 rounded-lg bg-[#efd915] hover:bg-[#dec912] text-[#121212] font-bold text-[15px] font-body transition-colors"
+                className="h-[36px] px-[18px] inline-flex items-center justify-center rounded-[8px] bg-[#efd915] hover:bg-[#dec912] text-[#121212] font-bold text-[16px] leading-[180%] font-body transition-colors"
               >
                 Try for FREE
               </Link>
@@ -193,7 +207,7 @@ export default function Header() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -64, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 40 }}
-            className="hidden xl:flex fixed top-0 left-0 right-0 z-50 h-[60px] bg-black/95 backdrop-blur-md border-b border-white/10 items-center"
+            className="hidden xl:flex fixed top-0 left-0 right-0 z-50 h-[60px] bg-black/95 backdrop-blur-md border-b border-[#1a1a1a] items-center"
           >
             <div className="w-full max-w-[1440px] mx-auto px-10 flex items-center justify-between">
               <Link href="/" className="inline-flex items-center">
@@ -202,13 +216,13 @@ export default function Header() {
 
               <nav
                 aria-label="Sticky primary"
-                className="flex items-center gap-9 text-[15px] font-bold font-body"
+                className="flex items-center gap-14 text-[16px] font-bold leading-[180%] font-body"
               >
                 <Link
                   href="/"
                   className={`transition-colors ${
                     isActive("/")
-                      ? "text-white"
+                      ? "text-[#efefef]"
                       : "text-[#bdbdbd] hover:text-white"
                   }`}
                 >
@@ -232,13 +246,13 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => setServicesOpen((prev) => !prev)}
-                    className="flex items-center gap-1.5 text-[#bdbdbd] hover:text-white transition-colors py-2 cursor-pointer"
+                    className="flex items-center gap-1.5 text-[#bdbdbd] hover:text-white transition-colors py-1 cursor-pointer"
                   >
                     <span>Services</span>
                     <ChevronDown className="w-4 h-4" />
                   </button>
                   {servicesOpen && (
-                    <div className="absolute left-0 top-full pt-1 z-50 w-44">
+                    <div className="absolute left-0 top-full pt-2 z-50 w-44">
                       <div className="bg-[#121212] border border-white/10 rounded-lg py-2 shadow-2xl">
                         {SERVICE_LINKS.map((item) => (
                           <Link
@@ -278,7 +292,7 @@ export default function Header() {
 
               <Link
                 href="/#sign-up"
-                className="px-6 py-2 rounded-lg bg-[#efd915] hover:bg-[#dec912] text-[#121212] font-bold text-[15px] font-body transition-colors"
+                className="h-[36px] px-[18px] inline-flex items-center justify-center rounded-[8px] bg-[#efd915] hover:bg-[#dec912] text-[#121212] font-bold text-[16px] leading-[180%] font-body transition-colors"
               >
                 Try for FREE
               </Link>
@@ -288,7 +302,7 @@ export default function Header() {
       </AnimatePresence>
 
       {/* Mobile & Tablet Header (< 1200px) */}
-      <header className="xl:hidden sticky top-0 z-50 w-full h-[60px] bg-black border-b border-white/10 px-5 flex items-center justify-between">
+      <header className="xl:hidden sticky top-0 z-50 w-full h-[60px] bg-black border-b border-[#1a1a1a] px-5 flex items-center justify-between">
         <Link href="/" onClick={() => setMobileOpen(false)}>
           <StrongXLogo />
         </Link>
@@ -321,7 +335,7 @@ export default function Header() {
             className="xl:hidden fixed inset-x-0 top-[60px] bottom-0 z-40 bg-black/98 backdrop-blur-lg overflow-y-auto px-6 py-8 flex flex-col justify-between"
           >
             <div className="space-y-6">
-              <div className="space-y-2 pb-5 border-b border-white/10 text-[13px] text-[#bdbdbd]">
+              <div className="space-y-2 pb-5 border-b border-white/10 text-[14px] font-body text-[#bdbdbd]">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#efd915]" />
                   <span>6 a.m - 9 p.m (Mon - Sun)</span>
@@ -399,7 +413,7 @@ export default function Header() {
             <Link
               href="/#sign-up"
               onClick={() => setMobileOpen(false)}
-              className="mt-8 w-full py-3.5 rounded-lg bg-[#efd915] text-[#121212] font-bold text-center text-[16px]"
+              className="mt-8 w-full py-3.5 rounded-lg bg-[#efd915] text-[#121212] font-bold font-body text-center text-[16px]"
             >
               Try for FREE
             </Link>

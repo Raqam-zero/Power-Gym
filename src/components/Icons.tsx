@@ -44,7 +44,7 @@ export function StrongXLogo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <StrongXEmblem className="w-9 h-8 shrink-0" color="#EFD915" />
-      <span className="font-display text-[22px] font-extrabold tracking-tight text-[#EFD915] leading-none">
+      <span className="font-display text-[22px] font-extrabold tracking-[0.02em] text-[#EFD915] leading-[1.2]">
         StrongX
       </span>
     </span>
