@@ -1,59 +1,95 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import styles from "./DoubleTicker.module.css";
 
-const TICKER_ITEMS = ["GYM", "YOGA", "KICKFIT", "GROUP-X", "SWIMMING"];
+const ITEMS = ["GYM", "YOGA", "KICKFIT", "GROUP-X", "SWIMMING"];
 
 function TickerSequence() {
-  const repeated = [
-    ...TICKER_ITEMS,
-    ...TICKER_ITEMS,
-    ...TICKER_ITEMS,
-    ...TICKER_ITEMS,
-  ];
   return (
-    <div className="flex items-center shrink-0">
-      {repeated.map((label, idx) => (
-        <div key={`${label}-${idx}`} className="flex items-center shrink-0">
-          <span className="font-display font-black uppercase text-[20px] md:text-[24px] tracking-wide text-[#121212] px-6 md:px-9 whitespace-nowrap">
-            {label}
-          </span>
-          <span
-            className="w-2 h-2 rounded-full bg-[#121212] shrink-0"
-            aria-hidden="true"
-          />
-        </div>
+    <div className={styles.sequence}>
+      {ITEMS.map((label) => (
+        <React.Fragment key={label}>
+          <span className={styles.itemText}>{label}</span>
+          <span className={styles.dot} aria-hidden="true" />
+        </React.Fragment>
       ))}
     </div>
   );
 }
 
-export default function DoubleTicker() {
+function RibbonTrack({ direction }: { direction: "left" | "right" }) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return (
+      <div className={styles.trackStatic}>
+        <TickerSequence />
+        <TickerSequence />
+        <TickerSequence />
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      className={styles.track}
+      animate={{
+        x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
+      }}
+      transition={{
+        x: {
+          repeat: Infinity,
+          repeatType: "loop",
+          duration: 28,
+          ease: "linear",
+        },
+      }}
+    >
+      <div className={styles.half}>
+        <TickerSequence />
+        <TickerSequence />
+      </div>
+      <div className={styles.half} aria-hidden="true">
+        <TickerSequence />
+        <TickerSequence />
+      </div>
+    </motion.div>
+  );
+}
+
+export function DoubleTicker() {
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.05 });
+
   return (
     <section
+      ref={sectionRef}
       id="double-ticker"
-      aria-label="StrongX disciplines ticker"
-      className="relative w-full h-[180px] md:h-[216px] overflow-hidden bg-black flex items-center justify-center pt-10"
+      className={styles.section}
+      aria-label="Services marquee"
     >
-      {/* White Ribbon tilted down-right (+2.6deg) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[125vw] pointer-events-none">
-        <div className="w-full bg-white py-3.5 shadow-lg overflow-hidden rotate-[2.6deg]">
-          <div className="flex w-max animate-marquee-left">
-            <TickerSequence />
-            <TickerSequence />
-          </div>
+      <motion.div
+        className={styles.stage}
+        initial={prefersReduced ? false : { opacity: 0, y: 64 }}
+        animate={prefersReduced || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 64 }}
+        transition={{
+          type: "spring",
+          stiffness: 100,
+          damping: 30,
+          mass: 1,
+          delay: 0.05,
+        }}
+      >
+        <div className={`${styles.ribbon} ${styles.whiteRibbon}`}>
+          <RibbonTrack direction="left" />
         </div>
-      </div>
-
-      {/* Yellow Ribbon tilted up-right (-2.6deg) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[125vw] pointer-events-none">
-        <div className="w-full bg-[#efd915] py-3.5 shadow-xl overflow-hidden -rotate-[2.6deg]">
-          <div className="flex w-max animate-marquee-right">
-            <TickerSequence />
-            <TickerSequence />
-          </div>
+        <div className={`${styles.ribbon} ${styles.yellowRibbon}`}>
+          <RibbonTrack direction="right" />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

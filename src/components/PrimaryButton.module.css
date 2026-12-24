@@ -1,0 +1,83 @@
+.wrapper {
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.fullWidth {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-yellow);
+  color: var(--color-surface-dark);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 180%;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
+
+.label {
+  display: inline-block;
+  color: rgb(18, 18, 18);
+}
+
+.rollViewport {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  height: 28px;
+  line-height: 28px;
+}
+
+.rollText,
+.rollTextDuplicate {
+  display: block;
+  color: rgb(18, 18, 18);
+  line-height: 28px;
+}
+
+.rollTextDuplicate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.iconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: rgb(18, 18, 18);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.arrowSlide {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

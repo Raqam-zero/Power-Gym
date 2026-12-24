@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".gemini/**",
+    ".cache/**",
+    ".local/**",
+    ".config/**",
+    ".npm/**",
+    "Raqam-zero/**",
   ]),
 ]);
 

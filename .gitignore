@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# VM home directory dotfiles & caches
+/.android/
+/.bash_logout
+/.bashrc
+/.cache/
+/.config/
+/.gemini/
+/.gitconfig
+/.gradle/
+/.local/
+/.npm/
+/.profile
+/Raqam-zero/

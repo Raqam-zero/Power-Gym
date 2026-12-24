@@ -1,205 +1,199 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, X } from "lucide-react";
-import { SUPPORT_DOCS } from "@/data/strongx";
-import {
-  InstagramIcon,
-  LinkedInIcon,
-  StrongXLogo,
-  XSocialIcon,
-  YouTubeIcon,
-} from "./Icons";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { StrongXLogo } from "./StrongXLogo";
+import styles from "./Footer.module.css";
 
-type SupportSlug = "terms-of-service" | "privacy-policy" | "refund-policy";
-
-export default function Footer() {
-  const [activeDocSlug, setActiveDocSlug] = useState<SupportSlug | null>(null);
-  const activeDoc = activeDocSlug ? SUPPORT_DOCS[activeDocSlug] : null;
-
+function XIcon() {
   return (
-    <footer className="w-full bg-black text-[#efefef] pt-16 pb-10 px-6 md:px-10 border-t border-white/10">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14">
-          <div className="lg:col-span-4 space-y-5">
-            <Link href="#hero-section" className="inline-flex">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.columns}>
+          {/* Column 1: Brand */}
+          <div className={styles.brandCol}>
+            <Link href="/" className={styles.logoLink} aria-label="StrongX Home">
               <StrongXLogo />
             </Link>
-            <p className="font-body text-[14px] leading-[175%] text-[#bdbdbd] max-w-[320px]">
-              We are a leading fitness system in the United State, with 10 years
-              of experience in the fitness industry and trusted by over 100.000
-              customers.
+            <p className={styles.brandDesc}>
+              We are a leading fitness system in the United State, with 10
+              years of experience in the fitness industry and trusted by over
+              100.000 customers.
             </p>
           </div>
 
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-body font-bold text-[18px] text-white">
-              Support
-            </h3>
-            <ul className="space-y-3 font-body text-[14px] text-[#bdbdbd]">
+          {/* Column 2: Support */}
+          <div className={styles.col}>
+            <h3 className={styles.colHeading}>Support</h3>
+            <ul className={styles.linkList}>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setActiveDocSlug("terms-of-service")}
-                  className="hover:text-[#efd915] transition-colors cursor-pointer"
-                >
+                <Link href="/support/terms-of-service" prefetch={false} className={styles.link}>
                   Terms of service
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setActiveDocSlug("privacy-policy")}
-                  className="hover:text-[#efd915] transition-colors cursor-pointer"
-                >
+                <Link href="/support/privacy-policy" prefetch={false} className={styles.link}>
                   Privacy policy
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => setActiveDocSlug("refund-policy")}
-                  className="hover:text-[#efd915] transition-colors cursor-pointer"
-                >
+                <Link href="/support/refund-policy" prefetch={false} className={styles.link}>
                   Refund policy
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-body font-bold text-[18px] text-white">
-              Contact
-            </h3>
-            <ul className="space-y-3.5 font-body text-[14px] text-[#bdbdbd]">
-              <li>
-                <a
-                  href="tel:+2590256215"
-                  className="flex items-center gap-3 hover:text-[#efd915] transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#efd915] shrink-0" />
-                  <span>+259 (0) 256 215</span>
+          {/* Column 3: Contact */}
+          <div className={styles.col}>
+            <h3 className={styles.colHeading}>Contact</h3>
+            <ul className={styles.contactList}>
+              <li className={styles.contactRow}>
+                <Phone className={styles.contactIcon} size={16} aria-hidden="true" />
+                <a href="tel:+2590256215" className={styles.link}>
+                  +259 (0) 256 215
                 </a>
               </li>
-              <li>
-                <a
-                  href="mailto:contact@strongx.com"
-                  className="flex items-center gap-3 hover:text-[#efd915] transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#efd915] shrink-0" />
-                  <span>contact@strongx.com</span>
+              <li className={styles.contactRow}>
+                <Mail className={styles.contactIcon} size={16} aria-hidden="true" />
+                <a href="mailto:contact@strongx.com" className={styles.link}>
+                  contact@strongx.com
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#efd915] shrink-0 mt-0.5" />
-                <span>123 Main Street, Cityville, Stateville, ZIP Code</span>
+              <li className={styles.contactRow}>
+                <MapPin className={styles.contactIcon} size={16} aria-hidden="true" />
+                <span className={styles.address}>
+                  123 Main Street, Cityville,
+                  <br />
+                  Stateville, ZIP Code
+                </span>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-4 lg:flex lg:flex-col lg:items-end">
-            <h3 className="font-body font-bold text-[18px] text-white">
-              Social media
-            </h3>
-            <div className="flex items-center gap-2.5">
+          {/* Column 4: Social media */}
+          <div className={styles.col}>
+            <h3 className={styles.colHeading}>Social media</h3>
+            <div className={styles.socialRow}>
               <a
-                href="https://twitter.com"
+                href="https://twitter.com/"
                 target="_blank"
                 rel="noopener noreferrer"
+                className={styles.socialBtn}
                 aria-label="StrongX on X"
-                className="w-8 h-8 rounded bg-white hover:bg-[#efd915] flex items-center justify-center transition-colors"
               >
-                <XSocialIcon className="w-6 h-6" color="#121212" />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><XIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><XIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/"
                 target="_blank"
                 rel="noopener noreferrer"
+                className={styles.socialBtn}
                 aria-label="StrongX on Instagram"
-                className="w-8 h-8 rounded bg-white hover:bg-[#efd915] flex items-center justify-center transition-colors"
               >
-                <InstagramIcon className="w-6 h-6" color="#121212" />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><InstagramIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><InstagramIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/"
                 target="_blank"
                 rel="noopener noreferrer"
+                className={styles.socialBtn}
                 aria-label="StrongX on LinkedIn"
-                className="w-8 h-8 rounded bg-white hover:bg-[#efd915] flex items-center justify-center transition-colors"
               >
-                <LinkedInIcon className="w-6 h-6" color="#121212" />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><LinkedInIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><LinkedInIcon /></span>
+                  </span>
+                </span>
               </a>
               <a
-                href="https://www.youtube.com"
+                href="https://www.youtube.com/"
                 target="_blank"
                 rel="noopener noreferrer"
+                className={styles.socialBtn}
                 aria-label="StrongX on YouTube"
-                className="w-8 h-8 rounded bg-white hover:bg-[#efd915] flex items-center justify-center transition-colors"
               >
-                <YouTubeIcon className="w-6 h-6" color="#121212" />
+                <span className={styles.socialIconMask}>
+                  <span className={styles.socialIconTrack}>
+                    <span className={styles.socialIconGlyph}><YouTubeIcon /></span>
+                    <span className={styles.socialIconGlyph} aria-hidden="true"><YouTubeIcon /></span>
+                  </span>
+                </span>
               </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-[13px] text-[#989898]">
-          <p>© Copyright 2024. All rights Reserved</p>
-          <p>
-            StrongX Fitness ·{" "}
-            <Link href="#all-branchs" className="text-white hover:text-[#efd915]">
-              8 Branches Nationwide
-            </Link>
+        <div className={styles.bottomBar}>
+          <p className={styles.copyright}>© Copyright 2024. All rights Reserved</p>
+          <p className={styles.credit}>
+            Created by{" "}
+            <a
+              href="https://twitter.com/HelloTruonghuy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.creditLink}
+            >
+              Truong Huy
+            </a>{" "}
+            in{" "}
+            <a
+              href="https://framer.link/huy87"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.creditLink}
+            >
+              Framer
+            </a>
           </p>
         </div>
       </div>
-
-      {/* In-Page Support Document Modal */}
-      {activeDoc && (
-        <div
-          onClick={() => setActiveDocSlug(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[680px] max-h-[85vh] overflow-y-auto rounded-2xl bg-[#121212] border border-white/15 p-6 sm:p-8 shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveDocSlug(null)}
-              aria-label="Close document"
-              className="sticky top-0 ml-auto w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <h3 className="font-display font-black uppercase text-[24px] text-[#efd915]">
-              {activeDoc.title}
-            </h3>
-            <p className="mt-1 font-body text-[13px] text-[#989898]">
-              {activeDoc.effectiveDate}
-            </p>
-            <p className="mt-4 font-body text-[15px] leading-[170%] text-[#dcdcdc]">
-              {activeDoc.intro}
-            </p>
-
-            <div className="mt-6 space-y-5 font-body text-[14px] leading-[170%] text-[#dcdcdc]">
-              {activeDoc.sections.map((sec) => (
-                <div key={sec.heading} className="space-y-2">
-                  <h4 className="font-bold text-[16px] text-white">
-                    {sec.heading}
-                  </h4>
-                  <ul className="list-disc pl-5 space-y-1.5">
-                    {sec.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }

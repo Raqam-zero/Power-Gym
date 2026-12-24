@@ -1,99 +1,53 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Orbitron, Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 
-const orbitron = localFont({
-  src: [
-    {
-      path: "../../public/fonts/orbitron-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/orbitron-800-normal.woff2",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/orbitron-900-normal.woff2",
-      weight: "900",
-      style: "normal",
-    },
-  ],
+const orbitron = Orbitron({
   variable: "--font-orbitron",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
   display: "swap",
 });
 
-const spaceGrotesk = localFont({
-  src: [
-    {
-      path: "../../public/fonts/space-grotesk-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/space-grotesk-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
-const plusJakartaSans = localFont({
-  src: [
-    {
-      path: "../../public/fonts/plus-jakarta-sans-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const inter = localFont({
-  src: [
-    {
-      path: "../../public/fonts/inter-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/inter-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/inter-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "900"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: "StrongX - Fitness website template",
   description:
-    "With ten years of experience in the health and wellness industry, our fitness solution continues to be a top option throughout the U.S.",
+    "StrongX is a template for the fitness industry, with a luxurious dark mode interface. The template will help you design a website conveniently, quickly, and attract customers for you.",
+  icons: {
+    icon: "/images/Xn9VaEkukYNoKAQuRodrlpNMwK4.png",
+  },
+  openGraph: {
+    title: "StrongX - Fitness website template",
+    description:
+      "StrongX is a template for the fitness industry, with a luxurious dark mode interface. The template will help you design a website conveniently, quickly, and attract customers for you.",
+    images: ["/images/ghfyMwj84RI86feLdodTbUvJ6tw.jpg"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${orbitron.variable} ${spaceGrotesk.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen bg-black text-[#efefef] antialiased">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
