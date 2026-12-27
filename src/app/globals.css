@@ -1,5 +1,5 @@
 :root,
-html[lang="ar"] {
+html[lang="en"] {
   /* Power Gym Color Tokens */
   --color-yellow-bright: #f0dd35;
   --color-yellow: #efd915;
@@ -22,9 +22,9 @@ html[lang="ar"] {
   --color-dropdown-border: rgb(34, 34, 34);
   --color-black: #000000;
 
-  /* Arabic Default Font Families (Cairo heavy geometric display + IBM Plex Sans Arabic crisp body) */
-  --font-display: var(--font-cairo), "Cairo", sans-serif;
-  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
+  /* English Default Font Families (Unbounded display + Roboto sans) */
+  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", sans-serif;
 
   /* Uniform Proportional Type Scale */
   --type-hero: clamp(32px, 5vw, 72px);
@@ -46,10 +46,15 @@ html[lang="ar"] {
   --ease-framer: cubic-bezier(0.44, 0, 0.56, 1);
 }
 
-html[lang="en"] {
-  /* English Font Families (Unbounded display + Roboto sans) */
-  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
-  --font-sans: var(--font-roboto), "Roboto", sans-serif;
+html[lang="ar"] {
+  /* Arabic Font Families (Cairo heavy geometric display + IBM Plex Sans Arabic crisp body) */
+  --font-display: var(--font-cairo), "Cairo", sans-serif;
+  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Prevent single-frame EN->AR flash when reloading with Arabic saved */
+html[data-lang-pending="1"] body {
+  visibility: hidden;
 }
 
 /* Strong, unmistakable bold section headings in both Arabic & English */

@@ -43,11 +43,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "صالات القوة الرياضية | Power Gym",
-    template: "%s | صالات القوة الرياضية",
+    default: "Power Gym | صالات القوة الرياضية",
+    template: "%s | Power Gym",
   },
   description:
-    "صالات القوة الرياضية (Power Gym) — 10 فروع في المنطقة الشرقية بالمملكة العربية السعودية. صالات حديد ولياقة عالمية، مسبح، جاكوزي حار وبارد، بخار، كروس فت، وحصص جماعية على مدار 24 ساعة.",
+    "Power Gym — 10 branches across Saudi Arabia's Eastern Province (Dammam, Al Khobar, Qatif, and Al-Ahsa). World-class gym equipment, pool, hot & cold jacuzzi, steam room, CrossFit, and group classes open 24 hours.",
   icons: {
     icon: [
       {
@@ -60,22 +60,27 @@ export const metadata: Metadata = {
     apple: "/images/powergym/apple-icon.png",
   },
   openGraph: {
-    siteName: "صالات القوة الرياضية | Power Gym",
-    title: "صالات القوة الرياضية | Power Gym",
+    siteName: "Power Gym | صالات القوة الرياضية",
+    title: "Power Gym | صالات القوة الرياضية",
     description:
-      "صالات القوة الرياضية — 10 فروع في الدمام والخبر والقطيف والأحساء. أحدث الأجهزة الرياضية، مسبح، جاكوزي، بخار، كروس فت، ومدربون معتمدون.",
+      "Power Gym — 10 branches across Dammam, Al Khobar, Qatif, and Al-Ahsa. Modern equipment, swimming pool, jacuzzi, steam room, CrossFit, and certified coaches.",
     images: ["/images/powergym/logo-yellow.png"],
   },
 };
 
+const LANG_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('powergym_lang');var l=(s==='ar'||s==='en')?s:'en';var h=document.documentElement;h.lang=l;h.dir=(l==='ar'?'rtl':'ltr');if(l==='ar'){h.setAttribute('data-lang-pending','1');setTimeout(function(){h.removeAttribute('data-lang-pending');},400);}}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ar"
-      dir="rtl"
+      lang="en"
+      dir="ltr"
       suppressHydrationWarning
       className={`${cairo.variable} ${ibmArabic.variable} ${unbounded.variable} ${roboto.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
+      </head>
       <body>
         <LanguageProvider>
           <ViewportFrame />

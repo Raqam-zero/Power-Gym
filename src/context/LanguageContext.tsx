@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
@@ -42,15 +43,15 @@ function subscribe(callback: () => void) {
 function getClientSnapshot(): Lang {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "ar") return saved;
+    if (saved === "ar" || saved === "en") return saved;
   } catch {
     // Ignore storage access errors
   }
-  return "ar";
+  return "en";
 }
 
 function getServerSnapshot(): Lang {
-  return "ar";
+  return "en";
 }
 
 function applyDocumentLang(lang: Lang) {
@@ -58,16 +59,33 @@ function applyDocumentLang(lang: Lang) {
   const html = document.documentElement;
   html.lang = lang;
   html.dir = lang === "ar" ? "rtl" : "ltr";
+  html.removeAttribute("data-lang-pending");
+}
+
+function persistLang(lang: Lang) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage access errors
+  }
+  try {
+    document.cookie = `${STORAGE_KEY}=${lang}; path=/; max-age=31536000; samesite=lax`;
+  } catch {
+    // Ignore cookie errors
+  }
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: "ar",
-  isAr: true,
-  isRtl: true,
+  lang: "en",
+  isAr: false,
+  isRtl: false,
   setLang: () => {},
   toggleLang: () => {},
-  t: (ar) => ar,
+  t: (_ar, en) => en,
 });
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const lang = useSyncExternalStore(
@@ -76,16 +94,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     getServerSnapshot
   );
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     applyDocumentLang(lang);
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage access errors
-    }
+    persistLang(next);
     applyDocumentLang(next);
     notifyListeners();
   }, []);
