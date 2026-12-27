@@ -52,11 +52,6 @@ html[lang="ar"] {
   --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
 }
 
-/* Prevent single-frame EN->AR flash when reloading with Arabic saved */
-html[data-lang-pending="1"] body {
-  visibility: hidden;
-}
-
 /* Strong, unmistakable bold section headings in both Arabic & English */
 section h1,
 section h1 span,

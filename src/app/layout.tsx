@@ -5,7 +5,8 @@ import {
   Unbounded,
   Roboto,
 } from "next/font/google";
-import { LanguageProvider } from "@/context/LanguageContext";
+import { cookies } from "next/headers";
+import { LanguageProvider, type Lang } from "@/context/LanguageContext";
 import { ViewportFrame } from "@/components/ViewportFrame";
 import { FloatingUtilities } from "@/components/FloatingUtilities";
 import "./globals.css";
@@ -68,21 +69,20 @@ export const metadata: Metadata = {
   },
 };
 
-const LANG_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('powergym_lang');var l=(s==='ar'||s==='en')?s:'en';var h=document.documentElement;h.lang=l;h.dir=(l==='ar'?'rtl':'ltr');if(l==='ar'){h.setAttribute('data-lang-pending','1');setTimeout(function(){h.removeAttribute('data-lang-pending');},400);}}catch(e){}})();`;
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
+  const rawLang = cookieStore.get("powergym_lang")?.value;
+  const initialLang: Lang = rawLang === "ar" ? "ar" : "en";
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={initialLang}
+      dir={initialLang === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
       className={`${cairo.variable} ${ibmArabic.variable} ${unbounded.variable} ${roboto.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
-      </head>
       <body>
-        <LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>
           <ViewportFrame />
           <FloatingUtilities />
           {children}

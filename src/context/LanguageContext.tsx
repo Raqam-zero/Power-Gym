@@ -5,9 +5,8 @@ import React, {
   useCallback,
   useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
-  useSyncExternalStore,
+  useState,
 } from "react";
 
 export type Lang = "ar" | "en";
@@ -22,36 +21,11 @@ interface LanguageContextValue {
 }
 
 const STORAGE_KEY = "powergym_lang";
-const listeners = new Set<() => void>();
 
-function notifyListeners() {
-  listeners.forEach((cb) => cb());
-}
-
-function subscribe(callback: () => void) {
-  listeners.add(callback);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(callback);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function getClientSnapshot(): Lang {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "ar" || saved === "en") return saved;
-  } catch {
-    // Ignore storage access errors
-  }
-  return "en";
-}
-
-function getServerSnapshot(): Lang {
-  return "en";
+function readCookieLang(): Lang | null {
+  if (typeof document === "undefined") return null;
+  const m = document.cookie.match(/(?:^|;\s*)powergym_lang=(ar|en)(?:;|$)/);
+  return m ? (m[1] as Lang) : null;
 }
 
 function applyDocumentLang(lang: Lang) {
@@ -59,7 +33,6 @@ function applyDocumentLang(lang: Lang) {
   const html = document.documentElement;
   html.lang = lang;
   html.dir = lang === "ar" ? "rtl" : "ltr";
-  html.removeAttribute("data-lang-pending");
 }
 
 function persistLang(lang: Lang) {
@@ -84,31 +57,57 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: (_ar, en) => en,
 });
 
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+export function LanguageProvider({
+  initialLang = "en",
+  children,
+}: {
+  initialLang?: Lang;
+  children: React.ReactNode;
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore(
-    subscribe,
-    getClientSnapshot,
-    getServerSnapshot
-  );
+  // Sync cookie across tabs / migrate any old localStorage-only value once
+  useEffect(() => {
+    const cookieLang = readCookieLang();
+    if (!cookieLang) {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === "ar" || saved === "en") {
+          persistLang(saved);
+          if (saved !== initialLang) {
+            applyDocumentLang(saved);
+            setLangState(saved);
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
 
-  useIsomorphicLayoutEffect(() => {
-    applyDocumentLang(lang);
-  }, [lang]);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && (e.newValue === "ar" || e.newValue === "en")) {
+        applyDocumentLang(e.newValue);
+        setLangState(e.newValue);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [initialLang]);
 
   const setLang = useCallback((next: Lang) => {
     persistLang(next);
     applyDocumentLang(next);
-    notifyListeners();
+    setLangState(next);
   }, []);
 
   const toggleLang = useCallback(() => {
-    const current = getClientSnapshot();
-    const next: Lang = current === "ar" ? "en" : "ar";
-    setLang(next);
-  }, [setLang]);
+    setLangState((prev) => {
+      const next: Lang = prev === "ar" ? "en" : "ar";
+      persistLang(next);
+      applyDocumentLang(next);
+      return next;
+    });
+  }, []);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
